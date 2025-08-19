@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Books - Your Literary Haven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#4F46E5',
+                            dark: '#7C3AED'
+                        },
+                        secondary: {
+                            light: '#10B981',
+                            dark: '#34D399'
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+        
+        .book-card:hover .book-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .book-cover {
+            transition: all 0.3s ease;
+        }
+        
+        .book-card:hover .book-cover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .book-card:hover .book-cover {
+            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.05);
+        }
+        
+        .smooth-transition {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 smooth-transition font-sans min-h-screen">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 smooth-transition">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-primary-light dark:text-primary-dark"></i>
+                <h1 class="text-2xl font-bold font-serif">Nexus Books</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-primary-light dark:hover:text-primary-dark font-medium">Home</a>
+                <a href="#" class="hover:text-primary-light dark:hover:text-primary-dark font-medium">Categories</a>
+                <a href="#" class="hover:text-primary-light dark:hover:text-primary-dark font-medium">New Releases</a>
+                <a href="#" class="hover:text-primary-light dark:hover:text-primary-dark font-medium">Best Sellers</a>
+                <a href="#" class="hover:text-primary-light dark:hover:text-primary-dark font-medium">About</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="absolute -top-1 -right-1 bg-primary-light dark:bg-primary-dark text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </button>
+                <button class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary-light to-secondary-light dark:from-primary-dark dark:to-secondary-dark text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-bold font-serif mb-4">Discover Your Next Favorite Book</h2>
+                <p class="text-lg mb-6">Explore our curated collection of over 50,000 titles across all genres. From timeless classics to contemporary bestsellers.</p>
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                    <input type="text" placeholder="Search for books..." class="px-4 py-3 rounded-lg text-gray-800 w-full sm:w-64">
+                    <button class="bg-white text-primary-light dark:text-primary-dark font-bold px-6 py-3 rounded-lg hover:bg-opacity-90 transition">Search</button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Collection" class="rounded-lg shadow-2xl max-w-md w-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-12 bg-gray-100 dark:bg-gray-800 smooth-transition">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold font-serif mb-8 text-center">Browse Categories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-primary-light dark:bg-primary-dark text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-hat-wizard text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Fantasy</h3>
+                </a>
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-red-500 text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Romance</h3>
+                </a>
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-yellow-500 text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Science</h3>
+                </a>
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-green-500 text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Psychology</h3>
+                </a>
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-blue-500 text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-user-secret text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Mystery</h3>
+                </a>
+                <a href="#" class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow hover:shadow-md transition text-center group">
+                    <div class="bg-purple-500 text-white p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center group-hover:rotate-12 transition">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <h3 class="font-medium">Sci-Fi</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold font-serif">Featured Books</h2>
+                <a href="#" class="text-primary-light dark:text-primary-dark hover:underline">View All</a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Book 1 -->
+                <div class="book-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-700 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">The Silent Patient</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Alex Michaelides</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-400 text-sm ml-2">4.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$12.99</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Wishlist</button>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="book-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-700 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Educated</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Tara Westover</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-400 text-sm ml-2">5.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$14.99</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Wishlist</button>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="book-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-700 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Atomic Habits</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">James Clear</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-400 text-sm ml-2">4.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$11.99</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Low Stock</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Wishlist</button>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="book-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-700 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">The Midnight Library</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Matt Haig</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-400 text-sm ml-2">4.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$13.49</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Releases -->
+    <section class="py-12 bg-gray-100 dark:bg-gray-800 smooth-transition">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold font-serif">New Releases</h2>
+                <a href="#" class="text-primary-light dark:text-primary-dark hover:underline">View All</a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Book 5 -->
+                <div class="book-card bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-600 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Project Hail Mary</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-2">Andy Weir</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-300 text-sm ml-2">4.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$15.99</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-300">New Release</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-700 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-600">Wishlist</button>
+                    </div>
+                </div>
+                
+                <!-- Book 6 -->
+                <div class="book-card bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-600 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">The Anthropocene Reviewed</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-2">John Green</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-300 text-sm ml-2">4.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$16.49</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-300">New Release</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-700 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-600">Wishlist</button>
+                    </div>
+                </div>
+<!-- Book 6 -->
+                <div class="book-card bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-600 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">The Anthropocene Reviewed</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-2">John Green</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-300 text-sm ml-2">4.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$16.49</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-300">New Release</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-700 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-600">Wishlist</button>
+                    </div>
+                </div>
+
+<!-- Book 6 -->
+                <div class="book-card bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition relative">
+                    <div class="p-4">
+                        <div class="book-cover bg-gray-100 dark:bg-gray-600 h-64 rounded-lg mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Book Cover" class="h-48 object-cover rounded shadow">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">The Anthropocene Reviewed</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-2">John Green</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 dark:text-gray-300 text-sm ml-2">4.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary-light dark:text-primary-dark">$16.49</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-300">New Release</span>
+                        </div>
+                    </div>
+                    <div class="book-actions absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-700 p-4 opacity-0 transform translate-y-4 transition flex justify-between">
+                        <button class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded text-sm hover:bg-opacity-90">Add to Cart</button>
+                        <button class="border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark px-3 py-1 rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-600">Wishlist</button>
+                    </div>
+                </div>
+
+                
+                </html>
